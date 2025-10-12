@@ -6,22 +6,16 @@
         <link rel="icon" type="image/x-icon" href="slike/ico.ico">
         <title>DABI GAME CENTAR</title>
         <script src="java.js"></script>
-       <script>
-          window.addEventListener("load", function() {
-            
-            for (let key in localStorage) {
-              if (key.includes("botstar")) {
-                localStorage.removeItem(key);
-              }
-            }
-
-            
-            for (let key in sessionStorage) {
-              if (key.includes("botstar")) {
-                sessionStorage.removeItem(key);
-              }
-            }
-          });
+        <script>
+         window.addEventListener("load", function() {
+           if (!sessionStorage.getItem("botResetDone")) {
+             console.log("Čišćenje lokalne istorije BotStar bota...");
+             localStorage.clear();     // briše sve, uključujući BotStar
+             sessionStorage.clear();   // briše session storage
+             sessionStorage.setItem("botResetDone", "true"); // označava da je reset urađen
+             location.reload();        // osvežava stranicu samo jednom
+           }
+         });
         </script>
     </head>
    
@@ -87,5 +81,6 @@
 
 
 </html>
+
 
 
