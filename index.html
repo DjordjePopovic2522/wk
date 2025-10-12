@@ -68,31 +68,6 @@
         <script src="java.js"></script>
        <script>
           
-  window.addEventListener("load", async function() {
-    // briše IndexedDB baze koje koristi BotStar
-    if (!sessionStorage.getItem("botResetDone")) {
-      console.log("Resetujem istoriju BotStar bota...");
-
-      // Brišemo sve IndexedDB baze
-      if (window.indexedDB && indexedDB.databases) {
-        const dbs = await indexedDB.databases();
-        dbs.forEach(db => {
-          indexedDB.deleteDatabase(db.name);
-        });
-      }
-
-      // Brišemo i local/session storage
-      localStorage.clear();
-      sessionStorage.clear();
-
-      // Obeležavamo da smo reset uradili (da ne uđe u loop)
-      sessionStorage.setItem("botResetDone", "true");
-
-      // Osvežavamo stranicu
-      location.reload();
-    }
-  });
-
   var BotStar = {
     appId: "sbf4437fb-5bc3-47bb-a19e-21ea099407fc",
     mode: "livechat"
@@ -119,6 +94,7 @@
 
 
 </html>
+
 
 
 
