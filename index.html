@@ -6,6 +6,23 @@
         <link rel="icon" type="image/x-icon" href="slike/ico.ico">
         <title>DABI GAME CENTAR</title>
         <script src="java.js"></script>
+       <script>
+          window.addEventListener("load", function() {
+            
+            for (let key in localStorage) {
+              if (key.includes("botstar")) {
+                localStorage.removeItem(key);
+              }
+            }
+
+            
+            for (let key in sessionStorage) {
+              if (key.includes("botstar")) {
+                sessionStorage.removeItem(key);
+              }
+            }
+          });
+        </script>
     </head>
    
 
@@ -70,4 +87,5 @@
 
 
 </html>
+
 
